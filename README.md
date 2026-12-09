@@ -1,24 +1,39 @@
-# Git for Complete Beginners
+# Git class
 
-A hands-on recipe book for our Git class. No coding experience or package installation is required: Git, a text editor, and a GitHub account are enough.
+A shared repository for practising Git together.
 
-## Start here
+## Branches
 
-1. Read [the exercises](EXERCISES.md).
-2. Look at [the example recipe](recipes/jollof-rice.md).
-3. Copy [the recipe template](recipes/TEMPLATE.md) to a new file using a unique classroom handle, for example `recipes/ada-pancakes.md`.
-4. Add your recipe on your own branch, commit it, and open a pull request.
+- `develop`: shared class work.
+- `main`: reviewed work, ready to release.
 
-Use a nickname or classroom handle. Do not include passwords, API keys, email addresses, or other private information in recipes. Your Git commits also include your configured author email; use your GitHub-provided noreply address if you prefer.
+Clone this repository after accepting your collaborator invitation:
 
-## Our Git loop
+```sh
+git clone https://github.com/profbiyi/git-beginners-workshop.git
+cd git-beginners-workshop
+git switch develop
+```
 
-Edit → inspect (`git status`, `git diff`) → stage (`git add`) → review (`git diff --staged`) → commit → share (`git push`).
+Before editing, sync with the class:
 
-Git saves history locally. GitHub hosts a shared copy online. Saving a file, committing, and pushing are three different actions.
+```sh
+git pull --ff-only origin develop
+```
 
-## Contributing
+Make a change, inspect it, and save it:
 
-Everyone works in their own fork and branch. No collaborator invitation is necessary. A pull request proposes changes to the instructor's repository; it does not change it until merged.
+```sh
+git status
+git diff
+git add YOUR_FILE
+git diff --staged
+git commit -m "Describe your change"
+git push origin develop
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the collaboration routine. Instructor notes are in [INSTRUCTOR.md](INSTRUCTOR.md).
+Replace `YOUR_FILE` with your file's name. If another student pushed first and your push is rejected, stop and resolve the history together; do not force-push.
+
+To release the class work, open a pull request with **base: main** and **compare: develop**. One approving review from another collaborator is required before merging. New commits dismiss previous approvals. Review conversations must be resolved. Direct pushes, force pushes and deletion of main are blocked, including for administrators under the current protection settings.
+
+A pull request author cannot approve their own pull request. Approval allows a collaborator to merge; it does not merge automatically.
